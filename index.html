@@ -282,7 +282,7 @@
             animation: float-card 8s ease-in-out infinite;
             white-space: nowrap;
         }
-        @media (max-width: 1024px) {
+        @media (max-width: 768px) {
             .hero-tag-pill { display: none; }
         }
 
@@ -413,15 +413,11 @@
 
         /* Repositioned quiet network labels around the hero */
         .hero-tag-pill { transition: transform 0.4s ease; }
-        .hero-tag-pill.pill-encrypted   { top: 8%;  left: 4%; }
-        .hero-tag-pill.pill-localhub    { top: 10%; right: 4%; }
-        .hero-tag-pill.pill-connected   { top: 52%; right: 3%; }
-        .hero-tag-pill.pill-secured     { bottom: 16%; left: 46%; }
-        .hero-tag-pill.pill-globalreach { bottom: 6%; right: 6%; }
-        .hero-tag-pill.pill-verified    { bottom: 6%; left: 4%; }
-        @media (max-width: 1200px) {
-            .hero-tag-pill.pill-secured { display: none; }
-        }
+        .hero-tag-pill.pill-localhub    { top: 12%; left: 5%; transform: rotate(-2deg); }
+        .hero-tag-pill.pill-secured     { top: 14%; left: 45%; transform: rotate(-3deg); }
+        .hero-tag-pill.pill-verified    { top: 20%; right: 8%; transform: rotate(3deg); }
+        .hero-tag-pill.pill-connected   { top: 42%; right: 18%; transform: rotate(2deg); }
+        .hero-tag-pill.pill-globalreach { bottom: 12%; right: 10%; transform: rotate(1deg); }
 
 
         /* Gradient Text */
@@ -2232,10 +2228,7 @@
         <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
             <!-- Logo -->
             <a href="#" onclick="navigateTo('home')" class="flex items-center group relative z-50">
-                <div class="w-14 h-14 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <img src="2our_logo.png" alt="Advitiya Global icon" class="w-full h-full object-contain scale-[2.5]">
-                </div>
-                <img src="1our_logo.png" alt="Advitiya Global" class="h-16 hidden sm:block object-contain -ml-10" style="filter: brightness(0) invert(16%) sepia(80%) saturate(6000%) hue-rotate(350deg) brightness(95%) contrast(110%);">
+                <img src="advi_navbar_logo.png" alt="Advitiya Global" class="h-7 sm:h-9 object-contain group-hover:scale-105 transition-transform duration-300">
             </a>
 
             <!-- Desktop Nav -->
@@ -2268,12 +2261,23 @@
     </nav>
 
     <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-[var(--cream)] z-40 flex flex-col items-center justify-center gap-8 transform translate-x-full transition-transform duration-500 md:hidden">
-        <a href="#" onclick="navigateTo('home'); toggleMobileMenu();" class="text-3xl font-display font-bold text-[var(--maroon)]">Home</a>
-        <a href="#" onclick="navigateTo('about'); toggleMobileMenu();" class="text-3xl font-display font-bold text-[var(--maroon)]">About</a>
-        <a href="#" onclick="navigateTo('services'); toggleMobileMenu();" class="text-3xl font-display font-bold text-[var(--maroon)]">Services</a>
-        <a href="#" onclick="navigateTo('blog'); toggleMobileMenu();" class="text-3xl font-display font-bold text-[var(--maroon)]">Blog</a>
-        <a href="#" onclick="navigateTo('contact'); toggleMobileMenu();" class="text-3xl font-display font-bold text-[var(--maroon)]">Contact</a>
+    <div id="mobile-menu" class="fixed inset-0 bg-[#0a0404]/98 backdrop-blur-2xl z-[100] flex flex-col items-center justify-center gap-7 transform translate-x-full transition-transform duration-500 md:hidden px-6">
+        <!-- Close Button -->
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-white p-3 focus:outline-none" aria-label="Close menu">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <a href="#" onclick="navigateTo('home'); toggleMobileMenu();" class="text-3xl font-display font-bold text-white hover:text-[var(--red-accent)] transition-colors">Home</a>
+        <a href="#" onclick="navigateTo('about'); toggleMobileMenu();" class="text-3xl font-display font-bold text-white hover:text-[var(--red-accent)] transition-colors">About</a>
+        <a href="#" onclick="navigateTo('services'); toggleMobileMenu();" class="text-3xl font-display font-bold text-white hover:text-[var(--red-accent)] transition-colors">Services</a>
+        <a href="#" onclick="navigateTo('blog'); toggleMobileMenu();" class="text-3xl font-display font-bold text-white hover:text-[var(--red-accent)] transition-colors">Blog</a>
+        <a href="#" onclick="navigateTo('contact'); toggleMobileMenu();" class="text-3xl font-display font-bold text-white hover:text-[var(--red-accent)] transition-colors">Contact</a>
+
+        <div class="mt-4 glow-nav-btn no-glow" style="width: 180px;">
+            <a href="#" onclick="navigateTo('contact'); toggleMobileMenu();">Contact Us</a>
+        </div>
     </div>
 
     <!-- Main Content Wrapper -->
@@ -2297,13 +2301,12 @@
                 <!-- Right Bottom Corner Globe Container -->
                 <div class="hero-globe-container"></div>
 
-                <!-- Quiet network labels, scattered around the split layout -->
-                <div class="hero-tag-pill pill-encrypted" style="animation-delay:0.8s;">Encrypted</div>
-                <div class="hero-tag-pill pill-localhub" style="animation-delay:0s;">Local Hub</div>
-                <div class="hero-tag-pill pill-connected" style="animation-delay:1.1s;">Connected</div>
-                <div class="hero-tag-pill pill-secured" style="animation-delay:1.6s;">Secured</div>
-                <div class="hero-tag-pill pill-globalreach" style="animation-delay:0.4s;">Global Reach</div>
-                <div class="hero-tag-pill pill-verified" style="animation-delay:2.2s;">Verified</div>
+                <!-- Floating global destination network labels -->
+                <div class="hero-tag-pill pill-localhub" style="animation-delay:0s;">USA</div>
+                <div class="hero-tag-pill pill-secured" style="animation-delay:2.1s;">Canada</div>
+                <div class="hero-tag-pill pill-verified" style="animation-delay:1.5s;">Australia</div>
+                <div class="hero-tag-pill pill-connected" style="animation-delay:0.8s;">New Zealand</div>
+                <div class="hero-tag-pill pill-globalreach" style="animation-delay:0.4s;">Dubai</div>
 
                 <!-- Soft vignette on top of everything but text -->
                 <div class="hero-vignette"></div>
@@ -5472,7 +5475,7 @@
                                             </div>
                                             <div>
                                                 <h4 class="text-white font-bold text-lg">Fast-Track Placements</h4>
-                                                <p class="text-white/60 text-sm">Accelerating Your Journey to the Right Career</p>
+                                                <p class="text-white/60 text-sm">Guaranteed placement opportunities</p>
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-5 bg-white/5 border border-white/10 p-4 rounded-2xl backdrop-blur-md hover:bg-white/10 transition-colors">
@@ -5630,11 +5633,8 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-5 gap-12 mb-16">
                 <div class="md:col-span-2">
-                    <div class="flex items-center mb-2">
-                        <div class="w-14 h-14 flex items-center justify-center">
-                            <img src="2our_logo.png" alt="Advitiya Global icon" class="w-full h-full object-contain scale-[2.5]">
-                        </div>
-                        <img src="1our_logo.png" alt="Advitiya Global" class="h-16 object-contain -ml-10" style="filter: brightness(0) invert(16%) sepia(80%) saturate(6000%) hue-rotate(350deg) brightness(95%) contrast(110%);">
+                    <div class="flex items-center mb-4">
+                        <img src="advi_navbar_logo.png" alt="Advitiya Global" class="h-7 sm:h-9 object-contain">
                     </div>
                     <p class="text-white text-opacity-70 max-w-md">Anchoring a world-class ecosystem where driven professionals and premier global organizations meet to build the future.</p>
                 </div>
@@ -5747,7 +5747,10 @@
         // Mobile Menu Toggle
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('translate-x-full');
+            if (menu) {
+                menu.classList.toggle('translate-x-full');
+                document.body.classList.toggle('overflow-hidden');
+            }
         }
 
         // Scroll Reveal Animation
@@ -6299,6 +6302,16 @@
                         }
                     });
                 }
+
+                // Same fix for the mobile nav menu: it's `position: fixed`, so being nested
+                // inside <body> (which has `perspective` set) made it center itself relative
+                // to the full document height instead of the viewport. On tall pages like
+                // Home, that pushed the menu links far below the visible screen, making the
+                // hamburger button look like it did nothing. Re-parent it to <html> instead.
+                var mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu) {
+                    document.documentElement.appendChild(mobileMenu);
+                }
                 startContactReminderTimer();
             });
         })();
@@ -6373,30 +6386,6 @@
         }
         .glass-cancel-btn:hover {
             color: white;
-        }
-
-        /* --- Mobile / low-power performance overrides ---
-           backdrop-filter blur is one of the most GPU-expensive CSS effects,
-           and this page uses it 30+ times, several on elements that also
-           animate on scroll. Phones (especially mid-range Android) struggle
-           to keep this smooth, so we cut the blur radius sharply below
-           768px rather than removing the look entirely. */
-        @media (max-width: 768px) {
-            * {
-                backdrop-filter: blur(4px) !important;
-                -webkit-backdrop-filter: blur(4px) !important;
-            }
-        }
-        /* Respect the OS-level "reduce motion" accessibility setting:
-           turns off decorative animations for users who asked for that,
-           and as a side effect removes a chunk of continuous repaint work. */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.001ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.001ms !important;
-                scroll-behavior: auto !important;
-            }
         }
     </style>
 
@@ -6492,12 +6481,6 @@
             const container = document.querySelector('.hero-globe-container');
             if (!container) return;
             if (container.querySelector('canvas')) return;
-
-            // Skip the WebGL globe on small screens and for users who prefer
-            // reduced motion — it's purely decorative and was the single
-            // biggest source of continuous CPU/GPU load on mobile.
-            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (window.innerWidth < 768 || prefersReducedMotion) return;
 
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
@@ -6666,25 +6649,12 @@
                 buildDotsMesh(positions, colors);
             };
 
-            let isVisible = true;
-            let rafId = null;
             const animate = () => {
-                rafId = requestAnimationFrame(animate);
-                if (!isVisible || document.hidden) return;
+                requestAnimationFrame(animate);
                 globeGroup.rotation.y += 0.0008;
                 renderer.render(scene, camera);
             };
             animate();
-
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach((entry) => { isVisible = entry.isIntersecting; });
-                }, { threshold: 0 });
-                observer.observe(container);
-            }
-            document.addEventListener('visibilitychange', () => {
-                isVisible = isVisible && !document.hidden;
-            });
 
             window.addEventListener('resize', () => {
                 if (!container) return;

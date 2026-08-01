@@ -1,0 +1,21 @@
+{
+  "name": "Advitiya Global",
+  "short_name": "Advitiya",
+  "description": "IT talent consulting, career counseling, placement services, and global career transitions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0505",
+  "theme_color": "#B22222",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
